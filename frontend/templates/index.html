@@ -37,17 +37,6 @@
             margin-bottom: 2px;
         }
 
-        .badge-demo {
-            font-size: 0.72rem;
-            padding: 3px 8px;
-            border-radius: 999px;
-            background: rgba(226, 184, 102, 0.16);
-            color: #e2b866;
-            border: 1px solid rgba(226, 184, 102, 0.35);
-            margin-left: 8px;
-            vertical-align: middle;
-        }
-
         .cat-sub {
             font-size: 0.72rem;
             color: #7c90ab;
@@ -277,7 +266,7 @@
 
             <div class="property-grid" id="propertyGrid">
                 {% for h in list_houses %}
-                {% set card_href = '#' if is_sample else url_for('main.detail', house_id=h['id']) %}
+                {% set card_href = url_for('main.detail', house_id=h['id']) %}
                 {% set cat_low = (h['category'] or '')|lower %}
                 {% if cat_low in ['kost', 'tanah', 'lainnya'] %}
                 {% set fallback_img = svg_base_kos %}
@@ -453,12 +442,6 @@
                     }
                 }
             }
-
-            document.querySelectorAll('a.card-body[href="#"]').forEach((link) => {
-                link.addEventListener("click", (e) => {
-                    e.preventDefault();
-                });
-            });
 
             catButtons.forEach((btn) => {
                 btn.addEventListener("click", () => {
