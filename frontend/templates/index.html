@@ -271,7 +271,6 @@
             <div class="section-head">
                 <h2>
                     Favorit (<span id="favCount">{{ list_houses|length }}</span>)
-                    {% if is_sample %}<span class="badge-demo">Contoh</span>{% endif %}
                 </h2>
                 <button type="button" class="link-btn" id="toggleAllBtn">View All</button>
             </div>
@@ -454,6 +453,12 @@
                     }
                 }
             }
+
+            document.querySelectorAll('a.card-body[href="#"]').forEach((link) => {
+                link.addEventListener("click", (e) => {
+                    e.preventDefault();
+                });
+            });
 
             catButtons.forEach((btn) => {
                 btn.addEventListener("click", () => {
