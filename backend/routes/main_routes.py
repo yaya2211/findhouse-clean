@@ -118,7 +118,8 @@ def detail(house_id):
     house = get_db().execute(
         "SELECT houses.*, users.username AS owner_name FROM houses "
         "JOIN users ON users.id = houses.owner_id WHERE houses.id = ?",
-        (house_id,)).fetchone()
+        (house_id,),
+    ).fetchone()
     if house is None:
         house = SAMPLE_HOUSES.get(house_id)
     if house is None:
@@ -139,8 +140,10 @@ def auth():
                 flash("Lengkapi data. Password minimal 8 karakter.")
                 return redirect(url_for("main.auth"))
             try:
-                db.execute("INSERT INTO users (username, email, password) VALUES (?, ?, ?)",
-                           (username, email, generate_password_hash(password)))
+                db.execute(
+                    "INSERT INTO users (username, email, password) VALUES (?, ?, ?)",
+                    (username, email, generate_password_hash(password)),
+                )
                 db.commit()
                 flash("Akun berhasil dibuat, silakan masuk.")
             except sqlite3.IntegrityError:
