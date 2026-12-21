@@ -3,198 +3,480 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk & Daftar — FindHouse</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FindHouse - Profil & Akun</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background: #f4f6f9;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+        .auth-page {
             min-height: 100vh;
-            padding: 20px;
+            display: grid;
+            place-items: center;
+            padding: 28px 18px 110px;
         }
 
-        .container {
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        .auth-shell {
             width: 100%;
-            max-width: 420px;
+            max-width: 960px;
+            display: grid;
+            grid-template-columns: 0.95fr 1.15fr;
+            border-radius: 28px;
+            overflow: hidden;
+            background: linear-gradient(165deg, rgba(20, 38, 68, 0.92) 0%, rgba(8, 17, 32, 0.97) 100%);
+            border: 1px solid var(--border-navy);
+            box-shadow:
+                0 28px 60px -16px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(14px);
         }
 
-        h1 {
-            text-align: center;
-            margin-bottom: 20px;
-            font-size: 24px;
-            color: #1e293b;
-        }
-
-        .tabs {
+        .auth-brand-side {
+            padding: 40px 32px;
             display: flex;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #e2e8f0;
-        }
-
-        .tab {
-            flex: 1;
-            text-align: center;
-            padding: 10px;
-            cursor: pointer;
-            font-weight: 600;
-            color: #64748b;
-            background: none;
-            border: none;
-        }
-
-        .tab.active {
-            color: #2563eb;
-            border-bottom: 2px solid #2563eb;
-            margin-bottom: -2px;
-        }
-
-        .flash {
-            background: #fee2e2;
-            color: #991b1b;
-            padding: 10px 14px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-            font-size: 14px;
-        }
-
-        form {
-            display: none;
             flex-direction: column;
-            gap: 14px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                radial-gradient(circle at 25% 20%, rgba(59, 130, 246, 0.28) 0%, transparent 52%),
+                radial-gradient(circle at 80% 85%, rgba(226, 184, 102, 0.14) 0%, transparent 45%),
+                linear-gradient(160deg, #0f2242 0%, #071224 100%);
+            border-right: 1px solid var(--border-navy);
         }
 
-        form.active {
+        .logo-3d-wrap {
+            perspective: 700px;
+            margin-bottom: 18px;
+        }
+
+        .logo-3d-cube {
+            width: 104px;
+            height: 104px;
+            border-radius: 28px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, #3b82f6 0%, #1d4ed8 52%, #0f2966 100%);
+            border: 1.5px solid rgba(191, 219, 254, 0.5);
+            box-shadow:
+                0 22px 38px -10px rgba(29, 78, 216, 0.72),
+                0 8px 0 #0c2357,
+                inset 0 2px 2px rgba(255, 255, 255, 0.45),
+                inset 0 -8px 16px rgba(6, 18, 44, 0.55);
+            transform: rotateY(-14deg) rotateX(10deg);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .logo-3d-cube:hover {
+            transform: rotateY(0deg) rotateX(0deg) translateY(-6px);
+        }
+
+        .logo-3d-cube svg {
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+        }
+
+        .auth-brand-side h2 {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .auth-brand-side p {
+            margin: 10px 0 0;
+            max-width: 260px;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: var(--text-soft);
+        }
+
+        .auth-form-side {
+            padding: 36px 34px;
             display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
-        label {
-            font-size: 14px;
-            font-weight: 500;
-            color: #334155;
+        .auth-form-side h1 {
+            margin: 0 0 6px;
+            font-size: 1.48rem;
+            font-weight: 700;
+            color: var(--text-main);
         }
 
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
+        .auth-desc {
+            margin: 0 0 20px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-soft);
+        }
+
+        .profile-card-3d {
+            border-radius: 20px;
+            padding: 16px 18px;
+            background: rgba(5, 12, 23, 0.72);
+            border: 1px solid var(--border-navy);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+            margin-bottom: 16px;
+        }
+
+        .profile-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(125, 175, 245, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .profile-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .profile-row:first-child {
+            padding-top: 0;
+        }
+
+        .profile-label {
+            color: var(--text-soft);
+        }
+
+        .profile-val {
+            color: var(--text-main);
+            font-weight: 600;
+            word-break: break-all;
+            text-align: right;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .mini-stat-3d {
+            padding: 14px;
+            border-radius: 18px;
+            background: linear-gradient(155deg, var(--navy-800) 0%, var(--navy-900) 100%);
+            border: 1px solid var(--border-navy);
+            box-shadow: var(--shadow-3d);
+        }
+
+        .mini-stat-3d span {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-soft);
+            margin-bottom: 4px;
+        }
+
+        .mini-stat-3d strong {
+            font-size: 1.2rem;
+            color: var(--gold-soft);
+        }
+
+        .flash-box {
+            margin-bottom: 16px;
+            padding: 12px 15px;
+            border-radius: 14px;
+            font-size: 0.88rem;
+            color: #fde68a;
+            background: rgba(226, 184, 102, 0.14);
+            border: 1px solid rgba(226, 184, 102, 0.35);
+        }
+
+        .auth-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .auth-input {
             width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 14px;
-            margin-top: 4px;
+            padding: 13px 16px;
+            border-radius: 15px;
+            border: 1px solid var(--border-navy);
+            background: rgba(5, 12, 23, 0.78);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.52);
         }
 
-        button[type="submit"] {
-            background: #2563eb;
-            color: #fff;
+        .auth-input::placeholder {
+            color: var(--text-dim);
+        }
+
+        .auth-input:focus {
+            border-color: rgba(96, 165, 250, 0.65);
+            box-shadow:
+                inset 0 3px 8px rgba(0, 0, 0, 0.52),
+                0 0 0 4px rgba(59, 130, 246, 0.18);
+        }
+
+        .btn-outline-3d {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 13px 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border-bright);
+            background: linear-gradient(160deg, var(--navy-800) 0%, var(--navy-900) 100%);
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-3d);
+            transition: transform 0.14s ease, border-color 0.14s ease;
+        }
+
+        .btn-outline-3d:hover {
+            transform: translateY(-2px);
+            border-color: #93c5fd;
+        }
+
+        .auth-link {
+            display: inline-block;
+            text-align: center;
+            margin-top: 4px;
+            background: transparent;
             border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 15px;
+            color: #7cb3ff;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
-            margin-top: 6px;
         }
 
-        button[type="submit"]:hover {
-            background: #1d4ed8;
+        .auth-link:hover {
+            color: #bfdbfe;
+            text-decoration: underline;
         }
 
-        .back {
-            display: block;
+        .logout-divider {
+            margin-top: 10px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(125, 175, 245, 0.12);
             text-align: center;
-            margin-top: 16px;
-            font-size: 14px;
-            color: #64748b;
-            text-decoration: none;
         }
 
-        .back:hover {
-            color: #2563eb;
+        .btn-logout-subtle {
+            background: transparent;
+            border: none;
+            color: #fca5a5;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+
+        .btn-logout-subtle:hover {
+            color: #fecaca;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 780px) {
+            .auth-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-brand-side {
+                padding: 30px 22px 22px;
+                border-right: none;
+                border-bottom: 1px solid var(--border-navy);
+            }
+
+            .auth-form-side {
+                padding: 28px 22px 32px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <h1>FindHouse</h1>
+    {% set display_name = user['username'] if user else (session.get('username') or 'Pengguna') %}
+    {% set display_email = user['email'] if user else (session.get('email') or 'Tersimpan di sesi akun') %}
+    {% set display_id = user['id'] if user else session.get('user_id') %}
 
-        {% with messages = get_flashed_messages() %}
-        {% if messages %}
-        {% for msg in messages %}
-        <div class="flash">{{ msg }}</div>
-        {% endfor %}
-        {% endif %}
-        {% endwith %}
+    <main class="auth-page">
+        <div class="auth-shell">
+            <section class="auth-brand-side">
+                <div class="logo-3d-wrap">
+                    <div class="logo-3d-cube" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" width="60" height="60" fill="none">
+                            <path d="M10 30L32 12L54 30V50C54 52.2 52.2 54 50 54H14C11.8 54 10 52.2 10 50V30Z"
+                                fill="url(#houseGrad)" stroke="rgba(255,255,255,0.65)" stroke-width="2" />
+                            <path d="M7 31L32 10L57 31" stroke="#e2b866" stroke-width="4.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <rect x="25" y="34" width="14" height="20" rx="3" fill="#0f2347"
+                                stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+                            <circle cx="35.5" cy="44" r="1.8" fill="#e2b866" />
+                            <defs>
+                                <linearGradient id="houseGrad" x1="32" y1="12" x2="32" y2="54"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#f8fafc" />
+                                    <stop offset="1" stop-color="#b6d0f7" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <h2>FindHouse</h2>
+                <p>Kelola profil akun, properti milikmu, dan daftar favorit dalam satu tempat.</p>
+            </section>
 
-        <div class="tabs">
-            <button type="button" class="tab active" onclick="showTab('login')">Masuk</button>
-            <button type="button" class="tab" onclick="showTab('register')">Daftar</button>
+            <section class="auth-form-side">
+                {% for message in get_flashed_messages() %}
+                <div class="flash-box">{{ message }}</div>
+                {% endfor %}
+
+                {% if session.get('user_id') %}
+                <h1>Profil Pengguna</h1>
+                <p class="auth-desc">Informasi akun yang sedang aktif di FindHouse.</p>
+
+                <div class="profile-card-3d">
+                    <div class="profile-row">
+                        <span class="profile-label">Username</span>
+                        <span class="profile-val">{{ display_name }}</span>
+                    </div>
+                    <div class="profile-row">
+                        <span class="profile-label">Email</span>
+                        <span class="profile-val">{{ display_email }}</span>
+                    </div>
+                    <div class="profile-row">
+                        <span class="profile-label">ID Akun</span>
+                        <span class="profile-val">#{{ display_id }}</span>
+                    </div>
+                    <div class="profile-row">
+                        <span class="profile-label">Status</span>
+                        <span class="profile-val" style="color: #60a5fa;">Terverifikasi</span>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="mini-stat-3d">
+                        <span>Properti Saya</span>
+                        <strong>{{ user_houses_count if user_houses_count is defined else 0 }}</strong>
+                    </div>
+                    <div class="mini-stat-3d">
+                        <span>Favorit Tersimpan</span>
+                        <strong id="profileFavCount">0</strong>
+                    </div>
+                </div>
+
+                <div class="auth-stack">
+                    <a class="btn-3d btn-wide" href="{{ url_for('owner.dashboard') }}">Kelola Properti di Dashboard</a>
+                    <a class="btn-outline-3d" href="{{ url_for('main.index') }}">Kembali ke Beranda</a>
+
+                    <form method="post" action="{{ url_for('main.logout') }}" class="logout-divider">
+                        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                        <button class="btn-logout-subtle" type="submit">Keluar dari Akun</button>
+                    </form>
+                </div>
+                {% else %}
+                <div id="welcome">
+                    <h1>Temukan rumah impian di sekitarmu dengan mudah</h1>
+                    <p class="auth-desc">Masuk atau daftar akun untuk melihat profil dan mengelola properti.</p>
+                    <div class="auth-stack">
+                        <button class="btn-3d btn-wide" type="button" data-show="login">Masuk</button>
+                        <button class="btn-outline-3d" type="button" data-show="register">Daftar Akun</button>
+                        <a class="auth-link" href="{{ url_for('main.index') }}">Lihat-lihat dulu tanpa akun</a>
+                    </div>
+                </div>
+
+                <form id="register" method="post" hidden>
+                    <h1>Daftar Akun</h1>
+                    <p class="auth-desc">Buat akun FindHouse baru.</p>
+                    <div class="auth-stack">
+                        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                        <input type="hidden" name="action" value="register">
+                        <input class="auth-input" name="username" placeholder="Nama pengguna" required>
+                        <input class="auth-input" type="email" name="email" placeholder="Email" required>
+                        <input class="auth-input" type="password" name="password"
+                            placeholder="Password (min. 8 karakter)" minlength="8" required>
+                        <button class="btn-3d btn-wide" type="submit">Daftar</button>
+                        <button class="auth-link" type="button" data-show="welcome">Kembali</button>
+                    </div>
+                </form>
+
+                <form id="login" method="post" hidden>
+                    <h1>Masuk</h1>
+                    <p class="auth-desc">Masukkan email dan password akun FindHouse kamu.</p>
+                    <div class="auth-stack">
+                        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                        <input type="hidden" name="action" value="login">
+                        <input class="auth-input" type="email" name="email" placeholder="Email" required>
+                        <input class="auth-input" type="password" name="password" placeholder="Password" required>
+                        <button class="btn-3d btn-wide" type="submit">Masuk</button>
+                        <button class="auth-link" type="button" data-show="welcome">Kembali</button>
+                    </div>
+                </form>
+                {% endif %}
+            </section>
         </div>
+    </main>
 
-        <!-- Form Login -->
-        <form id="login-form" class="active" method="POST" action="{{ url_for('main.auth') }}">
-            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
-            <input type="hidden" name="action" value="login">
-            <div>
-                <label for="login-email">Email</label>
-                <input id="login-email" type="email" name="email" placeholder="contoh@email.com" required>
-            </div>
-            <div>
-                <label for="login-password">Password</label>
-                <input id="login-password" type="password" name="password" placeholder="Masukkan password" required>
-            </div>
-            <button type="submit">Masuk</button>
-        </form>
+    <nav class="bottom-nav-3d" aria-label="Navigasi utama">
+        <a href="{{ url_for('main.index') }}" class="nav-item" title="Beranda">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5L12 3z"></path>
+            </svg>
+        </a>
 
-        <!-- Form Register -->
-        <form id="register-form" method="POST" action="{{ url_for('main.auth') }}">
-            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
-            <input type="hidden" name="action" value="register">
-            <div>
-                <label for="reg-username">Nama Pengguna</label>
-                <input id="reg-username" type="text" name="username" placeholder="Nama lengkap" required>
-            </div>
-            <div>
-                <label for="reg-email">Email</label>
-                <input id="reg-email" type="email" name="email" placeholder="contoh@email.com" required>
-            </div>
-            <div>
-                <label for="reg-password">Password (minimal 8 karakter)</label>
-                <input id="reg-password" type="password" name="password" minlength="8" placeholder="Buat password"
-                    required>
-            </div>
-            <button type="submit">Daftar</button>
-        </form>
+        <a href="{{ url_for('owner.dashboard') }}" class="nav-item" title="Dashboard Pemilik">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="18" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="8" rx="1.5"></rect>
+                <rect x="14" y="15" width="7" height="6" rx="1.5"></rect>
+            </svg>
+        </a>
 
-        <a href="{{ url_for('main.index') }}" class="back">← Kembali ke Beranda</a>
-    </div>
+        <a href="{{ url_for('explore.jelajah') }}" class="nav-center-3d" title="Jelajah Kos">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="20" y1="20" x2="16.5" y2="16.5"></line>
+            </svg>
+        </a>
+
+        <a href="{{ url_for('main.index') }}#favoritSection" class="nav-item" title="Favorit">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z">
+                </path>
+            </svg>
+        </a>
+
+        <a href="{{ url_for('main.auth') }}" class="nav-item active" title="Profil & Akun">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path
+                    d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12zm0 2.5c-4.2 0-7.5 2.1-7.5 4.5V21h15v-2c0-2.4-3.3-4.5-7.5-4.5z">
+                </path>
+            </svg>
+        </a>
+    </nav>
 
     <script>
-        function showTab(tab) {
-            document.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('form').forEach(form => form.classList.remove('active'));
-            if (tab === 'login') {
-                document.querySelectorAll('.tab')[0].classList.add('active');
-                document.getElementById('login-form').classList.add('active');
-            } else {
-                document.querySelectorAll('.tab')[1].classList.add('active');
-                document.getElementById('register-form').classList.add('active');
+        (function () {
+            const favEl = document.getElementById("profileFavCount");
+            if (favEl) {
+                try {
+                    const saved = JSON.parse(localStorage.getItem("findhouse_favs_v1") || "[]");
+                    if (Array.isArray(saved)) favEl.textContent = saved.length;
+                } catch (_) { }
             }
-        }
+
+            const panels = ["welcome", "login", "register"];
+            function showPanel(id) {
+                panels.forEach((p) => {
+                    const el = document.getElementById(p);
+                    if (el) el.hidden = p !== id;
+                });
+            }
+            document.querySelectorAll("[data-show]").forEach((btn) => {
+                btn.addEventListener("click", () => showPanel(btn.dataset.show));
+            });
+        })();
     </script>
 </body>
 
